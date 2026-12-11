@@ -1,0 +1,9 @@
+prefix=@prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: libedger
+Description: edgeR/limma kernels and R primitives as a static C library
+Version: @version@
+Cflags: -I${includedir}
+Libs: -L${libdir} -ledger -lgfortran -lm @omp@
