@@ -1,8 +1,10 @@
 """Write tests/ref_values.h: inputs and edger's results for tests/test_values.c.
 
 The results come from edger's own Python module _C (Pyedge edger/, edgeR 5.0.0), built with
-gcc (the reference build), so the C tests check libedger bitwise against edger. Doubles are
-stored as their 64-bit patterns, so NA, NaN payloads and -0 survive exactly.
+gcc (the reference build), so the C tests check libedger bitwise against edger.
+Use an edger older than 0.1.1: from 0.1.1 edger's _C is built from libedger's own code, and the
+check would be circular. Doubles are stored as their 64-bit patterns, so NA, NaN payloads and -0
+survive exactly.
 
     python tools/make_reference.py EDGER_BUILD_DIR    (the directory holding _C.*.so)
 
